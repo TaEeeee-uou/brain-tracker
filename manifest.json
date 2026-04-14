@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Brain 教材トラッカー",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "description": "Brain（brain-market.com）で購入した教材の読了進捗・ハイライト・メモを記録・管理するChrome拡張機能",
   "icons": {
     "16": "icons/icon16.png",
