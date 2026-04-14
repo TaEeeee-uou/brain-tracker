@@ -1,7 +1,7 @@
 /*
- * Version: 1.0.2
- * Update: サイドパネル対応 - アイコンクリックでサイドパネルを開く・バッジ更新
- * Date: 2026-04-12
+ * Version: 1.0.7
+ * Update: SPA画面遷移対応（URL変更のみでのバッジ・連携最適化）
+ * Date: 2026-04-14
  */
 
 // インストール時にサイドパネルの動作を設定
@@ -14,10 +14,14 @@ chrome.action.onClicked.addListener((tab) => {
   chrome.sidePanel.open({ windowId: tab.windowId }).catch(console.error);
 });
 
-// Brain記事ページを開いたときにバッジ更新
+// Brain記事ページを開いたとき、またはSPAでURLが変わったときにバッジ更新
 chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
-  if (changeInfo.status === 'complete' && tab.url && isBrainArticleUrl(tab.url)) {
-    await updateBadge(tabId, tab.url);
+  if ((changeInfo.status === 'complete' || changeInfo.url) && tab.url) {
+    if (isBrainArticleUrl(tab.url)) {
+      await updateBadge(tabId, tab.url);
+    } else {
+      chrome.action.setBadgeText({ text: '', tabId });
+    }
   }
 });
 

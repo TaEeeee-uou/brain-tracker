@@ -1,7 +1,7 @@
 /*
- * Version: 1.0.2
- * Update: サイドパネルロジック - 2セクション構成（今の教材 + ライブラリ）
- * Date: 2026-04-12
+ * Version: 1.0.7
+ * Update: SPA画面遷移対応（URL変更検知）
+ * Date: 2026-04-14
  */
 
 (async function () {
@@ -35,7 +35,7 @@
     });
 
     chrome.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
-      if (changeInfo.status === 'complete' && tabId === currentTabId) {
+      if (tabId === currentTabId && (changeInfo.status === 'complete' || changeInfo.url)) {
         await detectCurrentTab();
         renderCurrentSection();
         renderLibrarySection();

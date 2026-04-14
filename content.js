@@ -1,89 +1,129 @@
 /*
- * Version: 1.0.6
- * Update: 完全リライト - シンプル・確実動作版。全機能をコールバック方式で再実装
- * Date: 2026-04-12
+ * Version: 1.0.7
+ * Update: SPA遷移対応（URL監視とトラッカーの再構成）
+ * Date: 2026-04-14
  */
 
 (function () {
   'use strict';
 
-  // Brain の記事ページ以外では動かさない
-  if (!/brain-market\.com\/u\/[^/]+\/a\//.test(location.href)) return;
-
-  // すでに注入済みなら終了
-  if (document.getElementById('bt-panel')) return;
-
-  console.log('[BrainTracker] Content script loaded on:', location.href);
-
   // ===== 定数 =====
   const STORAGE_KEY = 'articles';
-  const PAGE_KEY = (function () {
-    try {
-      const u = new URL(location.href);
-      return u.origin + u.pathname;
-    } catch (_) { return location.href; }
-  })();
+  let PAGE_KEY;
 
   // ===== State =====
-  const state = {
-    progress: 0,
-    pinned: false,
-    pinnedScrollY: null,
-    memo: '',
-    completed: false,
-    highlights: [],
-    scrollY: 0,
-    savedScrollHeight: 0,
-    title: document.title || PAGE_KEY,
-    url: PAGE_KEY,
-    lastVisited: new Date().toISOString(),
-  };
+  const state = {};
 
   let panelVisible = true;
   let scrollDebounce = null;
   let saveDebounce = null;
   let ignoreScroll = false;
+  let isInitialized = false;
 
-  // ===== メイン起動 =====
-  chrome.storage.local.get(STORAGE_KEY, function (result) {
-    const stored = (result[STORAGE_KEY] || {})[PAGE_KEY];
-    if (stored) {
-      Object.assign(state, stored, {
-        title: document.title || stored.title || PAGE_KEY,
-        lastVisited: new Date().toISOString(),
-      });
+  // ===== 初期化処理 =====
+  function initApp() {
+    // Brain の記事ページ以外ではパネルを消して終了
+    if (!/brain-market\.com\/u\/[^/]+\/a\//.test(location.href)) {
+      removeTrackerUI();
+      return;
     }
 
-    buildPanel();
-    setupScrollListener();
-    setupSelectionListener();
-    restoreHighlights();
-    scheduleSave();
+    try {
+      const u = new URL(location.href);
+      PAGE_KEY = u.origin + u.pathname;
+    } catch (_) { PAGE_KEY = location.href; }
 
-    // 前回の続きトースト（5%以上かつ未完了）
-    if (stored && stored.scrollY > 100 && !stored.completed) {
-      showJumpToast(stored.scrollY, stored.savedScrollHeight || 0, state.progress);
-    }
-
-    // ページ内マーカーライン
-    if (stored && stored.scrollY > 0) {
-      scheduleMarker('last', stored.scrollY, stored.savedScrollHeight || 0);
-    }
-    if (stored && stored.pinnedScrollY != null && stored.pinned) {
-      scheduleMarker('pin', stored.pinnedScrollY, stored.savedScrollHeight || 0);
-    }
-
-    // サイドパネルからの更新を受信
-    chrome.runtime.onMessage.addListener(function (msg, _s, reply) {
-      if (msg.type === 'SP_DATA_UPDATED') {
-        Object.assign(state, msg.data);
-        refreshPanelUI();
-        reply({ ok: true });
-      }
+    // State リセット
+    Object.keys(state).forEach(function(k) { delete state[k]; });
+    Object.assign(state, {
+      progress: 0,
+      pinned: false,
+      pinnedScrollY: null,
+      memo: '',
+      completed: false,
+      highlights: [],
+      scrollY: 0,
+      savedScrollHeight: 0,
+      title: document.title || PAGE_KEY,
+      url: PAGE_KEY,
+      lastVisited: new Date().toISOString(),
     });
 
-    console.log('[BrainTracker] Initialized. progress=' + state.progress + '%');
-  });
+    removeTrackerUI(); // 念のため既存UIを消去
+    
+    console.log('[BrainTracker] Initializing on:', location.href);
+
+    chrome.storage.local.get(STORAGE_KEY, function (result) {
+      const stored = (result[STORAGE_KEY] || {})[PAGE_KEY];
+      if (stored) {
+        Object.assign(state, stored, {
+          title: document.title || stored.title || PAGE_KEY,
+          lastVisited: new Date().toISOString(),
+        });
+      }
+
+      buildPanel();
+      
+      if (!isInitialized) {
+        setupScrollListener();
+        setupSelectionListener();
+        // サイドパネルからの更新を受信
+        chrome.runtime.onMessage.addListener(function (msg, _s, reply) {
+          if (msg.type === 'SP_DATA_UPDATED') {
+            Object.assign(state, msg.data);
+            refreshPanelUI();
+            reply({ ok: true });
+          }
+        });
+        isInitialized = true;
+      }
+      
+      restoreHighlights();
+      scheduleSave();
+
+      // 前回の続きトースト（5%以上かつ未完了）
+      if (stored && stored.scrollY > 100 && !stored.completed) {
+        showJumpToast(stored.scrollY, stored.savedScrollHeight || 0, state.progress);
+      }
+
+      // ページ内マーカーライン
+      if (stored && stored.scrollY > 0) {
+        scheduleMarker('last', stored.scrollY, stored.savedScrollHeight || 0);
+      }
+      if (stored && stored.pinnedScrollY != null && stored.pinned) {
+        scheduleMarker('pin', stored.pinnedScrollY, stored.savedScrollHeight || 0);
+      }
+
+      console.log('[BrainTracker] Initialized. progress=' + state.progress + '%');
+    });
+  }
+
+  function removeTrackerUI() {
+    const p = document.getElementById('bt-panel'); if (p) p.remove();
+    const t = document.getElementById('bt-continue-toast'); if (t) t.remove();
+    const m1 = document.getElementById('bt-pin-marker'); if (m1) m1.remove();
+    const m2 = document.getElementById('bt-last-read-marker'); if (m2) m2.remove();
+    const tt = document.getElementById('bt-sel-tooltip'); if (tt) tt.remove();
+    document.querySelectorAll('.bt-mark').forEach(function(el) {
+       const pNode = el.parentNode;
+       if (pNode) {
+         while(el.firstChild) pNode.insertBefore(el.firstChild, el);
+         pNode.removeChild(el);
+       }
+    });
+  }
+
+  // SPA対応: URL変更の監視
+  let currentHref = location.href;
+  setInterval(function () {
+    if (location.href !== currentHref) {
+      currentHref = location.href;
+      initApp();
+    }
+  }, 500);
+
+  // 初回起動
+  initApp();
 
   // ===== ストレージ =====
   function scheduleSave() {
