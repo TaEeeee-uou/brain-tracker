@@ -451,6 +451,25 @@ html, body {
 }
 .lib-card.is-completed { border-left: 3px solid var(--green); }
 
+.lib-card-delete {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text3);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+}
+.lib-card-delete:hover {
+  color: var(--red);
+  background: rgba(239, 68, 68, 0.15);
+}
+
 .lib-card-title {
   font-size: 12px;
   font-weight: 600;

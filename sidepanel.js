@@ -1,6 +1,6 @@
 /*
- * Version: 1.0.8
- * Update: 自己修復機能付き・正しいURLキー優先の上書き処理に変更
+ * Version: 1.0.9
+ * Update: ライブラリリストから個別の教材記録を削除する機能の追加
  * Date: 2026-04-14
  */
 
@@ -295,6 +295,20 @@
         chrome.tabs.create({ url: card.dataset.url });
       });
     });
+
+    // 削除ボタン
+    list.querySelectorAll('.lib-card-delete').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (confirm('この教材の学習記録を完全に削除しますか？\n（進捗、メモ、マーカーがすべて消去されます）')) {
+          const targetUrl = btn.dataset.url;
+          delete allArticles[targetUrl];
+          chrome.storage.local.set({ articles: allArticles });
+          // content.jsが存在する場合、削除されたことを同期するにはリロードが必要だが、
+          // とりあえずストレージから削除してリストからも消す挙動とする
+        }
+      });
+    });
   }
 
   function buildLibCard(article) {
@@ -316,6 +330,7 @@
 
     return `
       <div class="${cardClass}" data-url="${escapeHtml(article.url)}" role="listitem" tabindex="0">
+        <button class="lib-card-delete" data-url="${escapeHtml(article.url)}" title="学習記録を完全に削除">🗑️</button>
         <div class="lib-card-title">${isActive ? '▶ ' : ''}${escapeHtml(article.title || article.url)}</div>
         <div class="lib-card-prog-bar">
           <div class="lib-card-prog-fill ${fillClass}" style="width:${prog}%"></div>
