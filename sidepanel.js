@@ -1,6 +1,6 @@
 /*
- * Version: 1.0.7
- * Update: SPA画面遷移対応（URL変更検知）
+ * Version: 1.0.8
+ * Update: 自己修復機能付き・正しいURLキー優先の上書き処理に変更
  * Date: 2026-04-14
  */
 
@@ -267,7 +267,7 @@
     const loading = document.getElementById('lib-loading');
     if (loading) loading.style.display = 'none';
 
-    let articles = Object.entries(allArticles).map(([url, data]) => ({ url, ...data }));
+    let articles = Object.entries(allArticles).map(([url, data]) => ({ ...data, url }));
 
     // タブフィルタ
     if (libTab === 'pinned') articles = articles.filter(a => a.pinned);

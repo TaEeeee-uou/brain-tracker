@@ -1,6 +1,6 @@
 /*
- * Version: 1.0.7
- * Update: SPA遷移対応（URL監視とトラッカーの再構成）
+ * Version: 1.0.8
+ * Update: 自己修復機能追加（タイトル遅延同期とURL強制上書き）
  * Date: 2026-04-14
  */
 
@@ -58,6 +58,7 @@
       if (stored) {
         Object.assign(state, stored, {
           title: document.title || stored.title || PAGE_KEY,
+          url: PAGE_KEY,
           lastVisited: new Date().toISOString(),
         });
       }
@@ -113,12 +114,19 @@
     });
   }
 
-  // SPA対応: URL変更の監視
+  // SPA対応: URL・タイトルの変更監視
   let currentHref = location.href;
   setInterval(function () {
     if (location.href !== currentHref) {
       currentHref = location.href;
       initApp();
+    } else if (isInitialized) {
+      const t = document.title;
+      // Reactによる遅延タイトル更新を検知して自己修復する
+      if (t && t.length > 5 && t !== state.title && t !== "Brain") {
+        state.title = t;
+        scheduleSave();
+      }
     }
   }, 500);
 
