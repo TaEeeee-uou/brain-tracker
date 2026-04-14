@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Tracker - 設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div id="options-app">
+    <header id="options-header">
+      <img src="icons/icon48.png" alt="Brain Tracker" id="options-icon">
+      <div>
+        <h1>Brain Tracker 設定</h1>
+        <p>データ管理・エクスポート</p>
+      </div>
+    </header>
+
+    <main id="options-main">
+
+      <!-- 統計 -->
+      <section class="opt-section" id="section-stats">
+        <h2 class="opt-section-title">📊 データ統計</h2>
+        <div id="stats-grid">
+          <div class="stats-card">
+            <div class="stats-num" id="opt-total">-</div>
+            <div class="stats-lbl">記録済み教材</div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-num" id="opt-completed">-</div>
+            <div class="stats-lbl">完了済み</div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-num" id="opt-highlights">-</div>
+            <div class="stats-lbl">ハイライト合計</div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-num" id="opt-storage">-</div>
+            <div class="stats-lbl">使用容量 (概算)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- エクスポート -->
+      <section class="opt-section">
+        <h2 class="opt-section-title">💾 データエクスポート</h2>
+        <p class="opt-desc">すべての記録をJSON形式でダウンロードします。バックアップや他デバイスへの移行に使えます。</p>
+        <button class="opt-btn primary" id="export-btn">📥 JSONでエクスポート</button>
+      </section>
+
+      <!-- インポート -->
+      <section class="opt-section">
+        <h2 class="opt-section-title">📤 データインポート</h2>
+        <p class="opt-desc">以前エクスポートしたJSONファイルを読み込みます。<strong>既存のデータはマージされます。</strong></p>
+        <div id="import-area">
+          <label for="import-file" class="opt-btn secondary" id="import-label">📂 JSONファイルを選択</label>
+          <input type="file" id="import-file" accept=".json" style="display:none" aria-label="JSONファイルを選択">
+        </div>
+        <div id="import-result" style="display:none;"></div>
+      </section>
+
+      <!-- データリセット -->
+      <section class="opt-section danger-section">
+        <h2 class="opt-section-title">⚠️ データ削除</h2>
+        <p class="opt-desc">すべての学習記録（進捗・メモ・ハイライト）を削除します。この操作は取り消せません。</p>
+        <button class="opt-btn danger" id="reset-btn">🗑️ すべてのデータを削除</button>
+      </section>
+
+      <!-- バージョン情報 -->
+      <section class="opt-section">
+        <h2 class="opt-section-title">ℹ️ バージョン情報</h2>
+        <p class="opt-desc">Brain 教材トラッカー <strong>v1.0.0</strong></p>
+        <p class="opt-desc" style="margin-top:4px;">brain-market.com で購入した教材の読了進捗・ハイライト・メモを記録・管理するChrome拡張機能</p>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

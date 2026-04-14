@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain 教材トラッカー</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="sp-app">
+
+    <!-- ヘッダー -->
+    <header id="sp-header">
+      <div id="sp-header-left">
+        <img src="icons/icon48.png" alt="Brain Tracker" id="sp-icon">
+        <div>
+          <h1 id="sp-title">Brain Tracker</h1>
+          <p id="sp-version">v1.0.2 · 教材の学習記録</p>
+        </div>
+      </div>
+      <button id="sp-options-btn" title="設定" aria-label="設定">⚙️</button>
+    </header>
+
+    <!-- ===== SECTION 1: 今読んでいる教材 ===== -->
+    <section id="current-section">
+      <div class="sp-section-header" id="current-section-header">
+        <div class="sp-section-header-left">
+          <span class="sp-section-icon">📖</span>
+          <span class="sp-section-title">今読んでいる教材</span>
+          <span id="current-status-dot" class="status-dot offline" title="Brain記事ページを検出中"></span>
+        </div>
+        <button class="sp-collapse-btn" id="current-collapse-btn" aria-label="セクション切り替え">▲</button>
+      </div>
+
+      <div id="current-content">
+        <!-- Brain記事ページ以外 -->
+        <div id="not-brain-msg">
+          <div id="not-brain-icon">📚</div>
+          <p>Brain の教材ページを<br>開いてください</p>
+          <a href="https://brain-market.com/" target="_blank" id="open-brain-link">Brain を開く →</a>
+        </div>
+
+        <!-- Brain記事ページの場合 -->
+        <div id="article-controls" style="display:none">
+          <div id="cur-article-title"></div>
+
+          <!-- 進捗 -->
+          <div class="sp-field">
+            <div class="sp-field-label">📊 読了進捗</div>
+            <div class="sp-progress-row">
+              <div class="sp-prog-bar-wrap">
+                <div id="cur-prog-bar"><div id="cur-prog-fill"></div></div>
+              </div>
+              <span id="cur-prog-value">0%</span>
+            </div>
+            <input type="range" id="cur-prog-slider" min="0" max="100" value="0" aria-label="進捗を手動調整">
+          </div>
+
+          <!-- アクションボタン -->
+          <div class="sp-actions">
+            <button class="sp-action-btn" id="sp-pin-btn" aria-label="ピン留め">📍 <span>ピン留め</span></button>
+            <button class="sp-action-btn" id="sp-complete-btn" aria-label="完了マーク">✅ <span>完了にする</span></button>
+          </div>
+
+          <!-- メモ -->
+          <div class="sp-field">
+            <div class="sp-field-label">📝 一言メモ</div>
+            <textarea id="sp-memo" placeholder="この教材についてのメモ..." aria-label="メモ入力" rows="3"></textarea>
+            <div id="sp-memo-status"></div>
+          </div>
+
+          <!-- ハイライト -->
+          <div class="sp-field">
+            <div class="sp-field-label">🖊️ ハイライト <span id="sp-hl-count">(0件)</span></div>
+            <p class="sp-hint">教材ページ上でテキストを選択してマークできます</p>
+            <div id="sp-highlight-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp-divider"></div>
+
+    <!-- ===== SECTION 2: 教材ライブラリ ===== -->
+    <section id="library-section">
+      <div class="sp-section-header" id="library-section-header">
+        <div class="sp-section-header-left">
+          <span class="sp-section-icon">📚</span>
+          <span class="sp-section-title">教材ライブラリ</span>
+          <span id="library-count" class="sp-count-badge">0</span>
+        </div>
+        <button class="sp-collapse-btn" id="library-collapse-btn" aria-label="セクション切り替え">▲</button>
+      </div>
+
+      <div id="library-content">
+        <!-- フィルタタブ -->
+        <nav id="lib-tabs" role="tablist">
+          <button class="lib-tab active" data-tab="all" role="tab" aria-selected="true" id="lib-tab-all">すべて</button>
+          <button class="lib-tab" data-tab="pinned" role="tab" aria-selected="false" id="lib-tab-pinned">📌</button>
+          <button class="lib-tab" data-tab="reading" role="tab" aria-selected="false" id="lib-tab-reading">📖 読中</button>
+          <button class="lib-tab" data-tab="completed" role="tab" aria-selected="false" id="lib-tab-completed">✅</button>
+        </nav>
+
+        <!-- 統計バー -->
+        <div id="lib-stats">
+          <div class="lib-stat"><div class="lib-stat-val" id="ls-total">0</div><div class="lib-stat-lbl">教材</div></div>
+          <div class="lib-stat-div"></div>
+          <div class="lib-stat"><div class="lib-stat-val" id="ls-completed">0</div><div class="lib-stat-lbl">完了</div></div>
+          <div class="lib-stat-div"></div>
+          <div class="lib-stat"><div class="lib-stat-val" id="ls-avg">0%</div><div class="lib-stat-lbl">平均進捗</div></div>
+          <div class="lib-stat-div"></div>
+          <div class="lib-stat"><div class="lib-stat-val" id="ls-pinned">0</div><div class="lib-stat-lbl">ピン済み</div></div>
+        </div>
+
+        <!-- 教材リスト -->
+        <div id="lib-list" role="list" aria-label="教材一覧">
+          <div id="lib-loading">読み込み中...</div>
+        </div>
+
+        <!-- 空状態 -->
+        <div id="lib-empty" style="display:none">
+          <p>まだ記録がありません</p>
+          <p class="lib-empty-sub">Brain の教材を開くと自動記録されます</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

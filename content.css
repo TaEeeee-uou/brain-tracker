@@ -1,0 +1,275 @@
+/* Brain Tracker - Content CSS v1.0.6 */
+
+/* ===== パネル本体 ===== */
+#bt-panel {
+  position: fixed;
+  right: 16px;
+  top: 80px;
+  width: 300px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  z-index: 2147483646;
+  background: rgba(18, 18, 22, 0.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 107, 53, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  font-size: 13px;
+  color: #e8e8ef;
+  transition: max-height 0.3s cubic-bezier(0.4,0,0.2,1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,107,53,0.3) transparent;
+}
+#bt-panel::-webkit-scrollbar { width: 4px; }
+#bt-panel::-webkit-scrollbar-track { background: transparent; }
+#bt-panel::-webkit-scrollbar-thumb { background: rgba(255,107,53,0.3); border-radius: 4px; }
+#bt-panel.collapsed { max-height: 52px; overflow: hidden; }
+
+/* ===== ヘッダー ===== */
+#bt-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,209,102,0.08));
+  border-bottom: 1px solid rgba(255,107,53,0.15);
+  border-radius: 16px 16px 0 0;
+}
+#bt-logo {
+  font-weight: 700; font-size: 13px;
+  background: linear-gradient(90deg, #FF6B35, #FFD166);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  letter-spacing: 0.5px;
+}
+#bt-toggle-btn {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+  color: #a0a0b0; width: 24px; height: 24px; border-radius: 6px;
+  cursor: pointer; font-size: 14px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; padding: 0;
+}
+#bt-toggle-btn:hover { background: rgba(255,107,53,0.2); color: #FF6B35; }
+
+/* ===== ボディ・セクション ===== */
+#bt-body { padding: 12px; }
+.bt-section { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.bt-section:last-of-type { border-bottom: none; margin-bottom: 0; }
+.bt-section-label { font-size: 11px; font-weight: 600; color: #8888a0; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+
+/* ===== 進捗バー ===== */
+#bt-prog-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#bt-prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+#bt-prog-fill { height: 100%; width: 0%; border-radius: 100px; background: linear-gradient(90deg,#FF6B35,#FFD166); transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+#bt-prog-val { font-size: 13px; font-weight: 700; color: #FFD166; min-width: 36px; text-align: right; }
+#bt-slider {
+  width: 100%; -webkit-appearance: none; appearance: none;
+  height: 4px; background: rgba(255,255,255,0.1); border-radius: 100px;
+  outline: none; cursor: pointer; display: block;
+}
+#bt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px;
+  border-radius: 50%; background: linear-gradient(135deg,#FF6B35,#FFD166);
+  cursor: pointer; box-shadow: 0 2px 8px rgba(255,107,53,0.5); transition: transform 0.2s;
+}
+#bt-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* ===== アクションボタン ===== */
+.bt-actions-row { display: flex; gap: 8px; }
+.bt-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 8px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; color: #a0a0b0; font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.bt-btn:hover { background: rgba(255,107,53,0.12); border-color: rgba(255,107,53,0.3); color: #FF6B35; transform: translateY(-1px); }
+.bt-btn.active { background: rgba(255,107,53,0.18); border-color: rgba(255,107,53,0.4); color: #FF6B35; }
+.bt-btn.completed { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.35); color: #22c55e; }
+
+/* ===== メモ ===== */
+#bt-memo {
+  width: 100%; min-height: 72px; box-sizing: border-box;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; color: #e8e8ef; font-size: 12px; font-family: inherit;
+  padding: 8px 10px; resize: vertical; outline: none; transition: border-color 0.2s;
+  display: block;
+}
+#bt-memo::placeholder { color: #555568; }
+#bt-memo:focus { border-color: rgba(255,107,53,0.4); background: rgba(255,255,255,0.07); }
+
+/* ===== ハイライト一覧 ===== */
+.bt-hl-item {
+  display: flex; align-items: flex-start; gap: 6px;
+  border-radius: 8px; padding: 7px 28px 7px 8px;
+  margin-bottom: 6px; position: relative;
+  border: 1px solid transparent;
+}
+.bt-hl-highlight { background: rgba(255,209,102,0.07); border-color: rgba(255,209,102,0.18); }
+.bt-hl-pin      { background: rgba(255,107,53,0.08); border-color: rgba(255,107,53,0.22); }
+.bt-hl-memo     { background: rgba(100,180,255,0.07); border-color: rgba(100,180,255,0.2); }
+
+.bt-hl-type { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.bt-hl-body { flex: 1; min-width: 0; }
+.bt-hl-text { font-size: 11px; font-style: italic; line-height: 1.4; margin-bottom: 4px; }
+.bt-hl-highlight .bt-hl-text { color: #FFD166; }
+.bt-hl-pin .bt-hl-text      { color: #FF8855; }
+.bt-hl-memo .bt-hl-text     { color: #90c0ff; }
+
+.bt-hl-note {
+  width: 100%; background: transparent; border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #a0a0b0; font-size: 11px; font-family: inherit;
+  padding: 2px 0; outline: none; box-sizing: border-box;
+}
+.bt-hl-note:focus { border-bottom-color: rgba(255,107,53,0.4); color: #e8e8ef; }
+.bt-hl-note::placeholder { color: #444458; }
+
+.bt-hl-del {
+  position: absolute; top: 6px; right: 6px;
+  background: transparent; border: none; color: #555568;
+  font-size: 11px; cursor: pointer; padding: 2px; line-height: 1; transition: color 0.2s;
+}
+.bt-hl-del:hover { color: #ef4444; }
+
+/* ===== フッター ===== */
+#bt-footer { font-size: 10px; color: #444458; text-align: center; padding-top: 8px; }
+
+/* ===== 選択ツールチップ ===== */
+#bt-sel-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  background: rgba(14, 14, 20, 0.97);
+  border: 1px solid rgba(255,107,53,0.35);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+  backdrop-filter: blur(16px);
+  animation: bt-tt-in 0.18s ease;
+}
+@keyframes bt-tt-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.bt-tt-btns { display: flex; gap: 5px; }
+.bt-sel-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 7px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  white-space: nowrap; transition: all 0.18s;
+}
+#bt-tt-hl   { background: rgba(255,209,102,0.12); color: #FFD166; border-color: rgba(255,209,102,0.25); }
+#bt-tt-hl:hover   { background: rgba(255,209,102,0.25); }
+#bt-tt-pin  { background: rgba(255,107,53,0.12); color: #FF6B35; border-color: rgba(255,107,53,0.25); }
+#bt-tt-pin:hover  { background: rgba(255,107,53,0.25); }
+#bt-tt-memo { background: rgba(100,160,255,0.10); color: #90c0ff; border-color: rgba(100,160,255,0.22); }
+#bt-tt-memo:hover { background: rgba(100,160,255,0.22); }
+
+#bt-tt-memo-area { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; }
+#bt-tt-memo-txt {
+  width: 220px; height: 60px; display: block;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; color: #e8e8ef; font-size: 12px; font-family: inherit;
+  padding: 6px 8px; outline: none; resize: none; box-sizing: border-box;
+}
+#bt-tt-memo-txt:focus { border-color: rgba(100,160,255,0.4); }
+#bt-tt-memo-txt::placeholder { color: #555568; }
+.bt-tt-memo-btns { display: flex; gap: 6px; margin-top: 6px; }
+#bt-tt-memo-save {
+  flex: 1; padding: 6px; background: linear-gradient(135deg,#FF6B35,#FFD166);
+  border: none; border-radius: 7px; color: #111; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+#bt-tt-memo-cancel {
+  padding: 6px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 7px; color: #8888a0; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+
+/* ===== メモポップアップ ===== */
+#bt-memo-popup {
+  position: fixed; z-index: 2147483646; max-width: 240px;
+  background: rgba(14,14,20,0.97); border: 1px solid rgba(100,160,255,0.35);
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 12px; color: #90c0ff; line-height: 1.55;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+}
+
+/* ===== ページ内マーク（highlight/pin/memo） ===== */
+mark.bt-mark {
+  border-radius: 3px; padding: 1px 2px;
+  cursor: pointer; transition: filter 0.2s; color: inherit;
+}
+mark.bt-mark:hover { filter: brightness(1.35); }
+mark.bt-mark-highlight {
+  background: linear-gradient(120deg, rgba(255,209,102,0.38), rgba(255,209,102,0.2));
+  border-bottom: 2px solid rgba(255,209,102,0.65);
+}
+mark.bt-mark-pin {
+  background: linear-gradient(120deg, rgba(255,107,53,0.3), rgba(255,107,53,0.15));
+  border-bottom: 2px solid rgba(255,107,53,0.7);
+}
+mark.bt-mark-memo {
+  background: linear-gradient(120deg, rgba(100,160,255,0.25), rgba(100,160,255,0.12));
+  border-bottom: 2px dashed rgba(100,160,255,0.6);
+}
+
+/* ===== 最終読了マーカーライン ===== */
+#bt-last-read-marker {
+  position: fixed; left: 0; right: 0; height: 3px; pointer-events: none;
+  z-index: 2147483640; transition: opacity 0.3s;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,107,53,0.5) 5%, #FFD166 30%, #FF6B35 50%, #FFD166 70%, rgba(255,107,53,0.5) 95%, transparent 100%);
+  box-shadow: 0 0 12px rgba(255,107,53,0.4);
+}
+.bt-marker-label {
+  position: absolute; top: 3px; right: 320px;
+  background: rgba(255,107,53,0.92); color: #fff;
+  padding: 3px 10px; border-radius: 0 0 8px 8px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+  font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  pointer-events: none; box-shadow: 0 3px 10px rgba(255,107,53,0.35);
+}
+
+/* ===== ピンマーカーライン ===== */
+#bt-pin-marker {
+  position: fixed; left: 0; right: 0; height: 3px; pointer-events: none;
+  z-index: 2147483639; transition: opacity 0.3s;
+  background: linear-gradient(90deg, transparent 0%, rgba(239,68,68,0.4) 5%, #FF6B35 40%, #ef4444 50%, #FF6B35 60%, rgba(239,68,68,0.4) 95%, transparent 100%);
+  box-shadow: 0 0 10px rgba(239,68,68,0.35);
+}
+#bt-pin-marker .bt-marker-label {
+  right: auto; left: 10px;
+  background: rgba(239,68,68,0.9);
+  box-shadow: 0 3px 10px rgba(239,68,68,0.3);
+}
+
+/* ===== 続きから読むトースト ===== */
+#bt-continue-toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  opacity: 0; z-index: 2147483645; pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.4,0,0.2,1), transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+#bt-continue-toast.bt-toast-visible {
+  opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto;
+}
+#bt-toast-inner {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+  background: rgba(18,18,22,0.97); border: 1px solid rgba(255,107,53,0.4);
+  border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,0.55);
+  backdrop-filter: blur(20px); white-space: nowrap;
+  font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif; font-size: 13px; color: #e8e8ef;
+}
+#bt-toast-msg strong { color: #FFD166; font-weight: 700; }
+#bt-jump-btn {
+  padding: 7px 16px; background: linear-gradient(135deg,#FF6B35,#FFD166);
+  border: none; border-radius: 8px; color: #111;
+  font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  white-space: nowrap; transition: opacity 0.2s, transform 0.15s;
+}
+#bt-jump-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+#bt-toast-close {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+  color: #8888a0; width: 24px; height: 24px; border-radius: 6px;
+  cursor: pointer; font-size: 11px; display: flex; align-items: center;
+  justify-content: center; font-family: inherit; padding: 0; flex-shrink: 0; transition: all 0.2s;
+}
+#bt-toast-close:hover { background: rgba(239,68,68,0.18); color: #ef4444; }

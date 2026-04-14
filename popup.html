@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain 教材トラッカー</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ヘッダー -->
+    <header id="popup-header">
+      <div id="header-left">
+        <img src="icons/icon48.png" alt="Brain Tracker" id="header-icon">
+        <div>
+          <h1 id="app-title">Brain Tracker</h1>
+          <p id="app-subtitle">教材の学習記録</p>
+        </div>
+      </div>
+      <button id="options-btn" title="設定" aria-label="設定を開く">⚙️</button>
+    </header>
+
+    <!-- タブナビ -->
+    <nav id="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true" id="tab-all">すべて</button>
+      <button class="tab-btn" data-tab="pinned" role="tab" aria-selected="false" id="tab-pinned">📌 ピン留め</button>
+      <button class="tab-btn" data-tab="completed" role="tab" aria-selected="false" id="tab-completed">✅ 完了</button>
+      <button class="tab-btn" data-tab="reading" role="tab" aria-selected="false" id="tab-reading">📖 読中</button>
+    </nav>
+
+    <!-- 検索バー -->
+    <div id="search-wrap">
+      <span id="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="教材を検索..." aria-label="教材を検索">
+    </div>
+
+    <!-- 統計 -->
+    <div id="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">教材</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-completed">0</div>
+        <div class="stat-label">完了</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-avg">0%</div>
+        <div class="stat-label">平均進捗</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-pinned">0</div>
+        <div class="stat-label">ピン済み</div>
+      </div>
+    </div>
+
+    <!-- 教材リスト -->
+    <main id="article-list" role="main" aria-label="教材一覧">
+      <div id="loading">読み込み中...</div>
+    </main>
+
+    <!-- 空状態 -->
+    <div id="empty-state" style="display:none;">
+      <div id="empty-icon">📚</div>
+      <p id="empty-title">まだ教材がありません</p>
+      <p id="empty-desc">Brain の教材ページを開くと<br>自動で記録が始まります</p>
+      <a href="https://brain-market.com/" target="_blank" id="empty-link">Brain を開く →</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

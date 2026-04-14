@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Brain 教材トラッカー",
+  "version": "1.0.6",
+  "description": "Brain（brain-market.com）で購入した教材の読了進捗・ハイライト・メモを記録・管理するChrome拡張機能",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Brain 教材トラッカー"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://brain-market.com/*",
+        "*://*.brain-market.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://brain-market.com/*",
+    "*://*.brain-market.com/*"
+  ],
+  "options_page": "options.html"
+}
